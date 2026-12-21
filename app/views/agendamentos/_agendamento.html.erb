@@ -1,0 +1,27 @@
+<div id="<%= dom_id agendamento %>">
+  <div>
+    <strong>Paciente:</strong>
+    <%= agendamento.paciente.nome %>
+  </div>
+
+  <div>
+    <strong>Unidade:</strong>
+    <%= agendamento.unidade.nome %>
+  </div>
+
+  <div>
+    <strong>Data e hora:</strong>
+    <%= l agendamento.data_hora, format: "%d/%m/%Y às %H:%M" %>
+  </div>
+
+  <div>
+    <strong>Especialidade:</strong>
+    <%= agendamento.especialidade %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= agendamento.status %>
+  </div>
+
+</div>

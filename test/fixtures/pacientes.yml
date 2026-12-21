@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nome: Paciente Um
+  cns: "100000000000001"
+  data_nascimento: 1980-05-10
+  telefone: "11999990001"
+  unidade: one
+
+two:
+  nome: Paciente Dois
+  cns: "100000000000002"
+  data_nascimento: 1992-11-23
+  telefone: "11999990002"
+  unidade: two

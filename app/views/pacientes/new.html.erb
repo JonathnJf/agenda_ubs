@@ -1,0 +1,11 @@
+<% content_for :title, "Novo paciente" %>
+
+<h1>Novo paciente</h1>
+
+<%= render "form", paciente: @paciente %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar para pacientes", pacientes_path %>
+</div>
