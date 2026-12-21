@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<%= render @unidade %>
+
+<div>
+  <%= link_to "Editar unidade", edit_unidade_path(@unidade) %> |
+  <%= link_to "Voltar para unidades", unidades_path %>
+
+  <%= button_to "Excluir unidade", @unidade, method: :delete %>
+</div>

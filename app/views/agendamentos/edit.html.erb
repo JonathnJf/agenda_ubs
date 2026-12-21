@@ -1,0 +1,12 @@
+<% content_for :title, "Editar agendamento" %>
+
+<h1>Editar agendamento</h1>
+
+<%= render "form", agendamento: @agendamento %>
+
+<br>
+
+<div>
+  <%= link_to "Ver agendamento", @agendamento %> |
+  <%= link_to "Voltar para agendamentos", agendamentos_path %>
+</div>

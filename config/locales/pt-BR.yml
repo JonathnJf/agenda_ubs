@@ -1,0 +1,17 @@
+pt-BR:
+  activerecord:
+    models:
+      unidade: Unidade
+      paciente: Paciente
+      agendamento: Agendamento
+    attributes:
+      unidade:
+        cnes: CNES
+      paciente:
+        cns: CNS
+        data_nascimento: Data de nascimento
+        unidade: Unidade
+      agendamento:
+        data_hora: Data e hora
+        paciente: Paciente
+        unidade: Unidade

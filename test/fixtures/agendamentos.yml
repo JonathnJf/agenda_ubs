@@ -1,0 +1,16 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# Horários em UTC: 17:00 UTC = 14:00 em Brasília.
+one:
+  paciente: one
+  unidade: one
+  data_hora: 2026-12-21 17:00:00
+  especialidade: Clínica geral
+  status: agendado
+
+two:
+  paciente: two
+  unidade: two
+  data_hora: 2026-12-21 18:00:00
+  especialidade: Pediatria
+  status: agendado

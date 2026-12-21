@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<%= render @agendamento %>
+
+<div>
+  <%= link_to "Editar agendamento", edit_agendamento_path(@agendamento) %> |
+  <%= link_to "Voltar para agendamentos", agendamentos_path %>
+
+  <%= button_to "Excluir agendamento", @agendamento, method: :delete %>
+</div>

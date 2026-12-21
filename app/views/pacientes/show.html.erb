@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<%= render @paciente %>
+
+<div>
+  <%= link_to "Editar paciente", edit_paciente_path(@paciente) %> |
+  <%= link_to "Voltar para pacientes", pacientes_path %>
+
+  <%= button_to "Excluir paciente", @paciente, method: :delete %>
+</div>

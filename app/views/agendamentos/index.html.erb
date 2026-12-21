@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Agendamentos" %>
+
+<h1>Agendamentos</h1>
+
+<div id="agendamentos">
+  <% @agendamentos.each do |agendamento| %>
+    <%= render agendamento %>
+    <p>
+      <%= link_to "Ver agendamento", agendamento %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Novo agendamento", new_agendamento_path %>
