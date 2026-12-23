@@ -87,4 +87,22 @@ class AgendamentoTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test "o banco recusa dois agendamentos ativos do paciente no mesmo horário" do
+    @agendamento.data_hora = @existente.data_hora
+
+    assert_raises(ActiveRecord::RecordNotUnique) { @agendamento.save!(validate: false) }
+  end
+
+  test "o banco aceita vários cancelados e um ativo no mesmo horário" do
+    @existente.update!(status: "cancelado")
+    @agendamento.assign_attributes(data_hora: @existente.data_hora, status: "cancelado")
+    ativo = @agendamento.dup
+    ativo.status = "agendado"
+
+    assert_difference("Agendamento.count", 2) do
+      @agendamento.save!(validate: false)
+      ativo.save!(validate: false)
+    end
+  end
 end
