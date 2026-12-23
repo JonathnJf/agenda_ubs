@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_023105) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_023231) do
   create_table "agendamentos", force: :cascade do |t|
     t.integer "paciente_id", null: false
     t.integer "unidade_id", null: false
@@ -31,6 +31,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_023105) do
     t.integer "unidade_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["cns"], name: "index_pacientes_on_cns", unique: true
     t.index ["unidade_id"], name: "index_pacientes_on_unidade_id"
   end
 
@@ -41,6 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_023105) do
     t.string "telefone"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["cnes"], name: "index_unidades_on_cnes", unique: true
   end
 
   add_foreign_key "agendamentos", "pacientes"

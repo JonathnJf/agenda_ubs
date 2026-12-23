@@ -58,4 +58,10 @@ class PacienteTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test "o banco recusa CNS repetido" do
+    @paciente.cns = pacientes(:one).cns
+
+    assert_raises(ActiveRecord::RecordNotUnique) { @paciente.save!(validate: false) }
+  end
 end

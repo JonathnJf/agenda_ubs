@@ -50,4 +50,10 @@ class UnidadeTest < ActiveSupport::TestCase
       end
     end
   end
+
+  test "o banco recusa CNES repetido" do
+    @unidade.cnes = unidades(:one).cnes
+
+    assert_raises(ActiveRecord::RecordNotUnique) { @unidade.save!(validate: false) }
+  end
 end
