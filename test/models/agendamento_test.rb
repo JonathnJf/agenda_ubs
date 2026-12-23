@@ -54,4 +54,26 @@ class AgendamentoTest < ActiveSupport::TestCase
 
     assert @agendamento.valid?
   end
+
+  test "aceita remarcar no horário de um agendamento cancelado" do
+    @existente.update!(status: "cancelado")
+    @agendamento.data_hora = @existente.data_hora
+
+    assert @agendamento.valid?
+  end
+
+  test "aceita cancelar um agendamento em horário já remarcado" do
+    @existente.update!(status: "cancelado")
+    @agendamento.update!(data_hora: @existente.data_hora)
+
+    assert @agendamento.update(status: "cancelado")
+  end
+
+  test "não aceita reativar um cancelado se o horário já foi remarcado" do
+    @existente.update!(status: "cancelado")
+    @agendamento.update!(data_hora: @existente.data_hora)
+
+    assert_not @existente.update(status: "agendado")
+    assert_includes @existente.errors[:data_hora], "paciente já tem agendamento nesse horário"
+  end
 end
