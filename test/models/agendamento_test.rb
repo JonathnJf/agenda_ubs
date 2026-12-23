@@ -76,4 +76,15 @@ class AgendamentoTest < ActiveSupport::TestCase
     assert_not @existente.update(status: "agendado")
     assert_includes @existente.errors[:data_hora], "paciente já tem agendamento nesse horário"
   end
+
+  test "o banco recusa campos obrigatórios nulos" do
+    %i[ data_hora especialidade status ].each do |campo|
+      registro = @agendamento.dup
+      registro[campo] = nil
+
+      assert_raises(ActiveRecord::NotNullViolation, "#{campo} deveria ser obrigatório") do
+        registro.save!(validate: false)
+      end
+    end
+  end
 end

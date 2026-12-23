@@ -47,4 +47,15 @@ class PacienteTest < ActiveSupport::TestCase
     assert_no_difference("Paciente.count") { assert_not paciente.destroy }
     assert paciente.errors.any?
   end
+
+  test "o banco recusa campos obrigatórios nulos" do
+    %i[ nome cns data_nascimento ].each do |campo|
+      registro = @paciente.dup
+      registro[campo] = nil
+
+      assert_raises(ActiveRecord::NotNullViolation, "#{campo} deveria ser obrigatório") do
+        registro.save!(validate: false)
+      end
+    end
+  end
 end

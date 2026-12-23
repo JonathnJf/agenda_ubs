@@ -10,13 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_194327) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_023105) do
   create_table "agendamentos", force: :cascade do |t|
     t.integer "paciente_id", null: false
     t.integer "unidade_id", null: false
-    t.datetime "data_hora"
-    t.string "especialidade"
-    t.string "status"
+    t.datetime "data_hora", null: false
+    t.string "especialidade", null: false
+    t.string "status", default: "agendado", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["paciente_id"], name: "index_agendamentos_on_paciente_id"
@@ -24,9 +24,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_194327) do
   end
 
   create_table "pacientes", force: :cascade do |t|
-    t.string "nome"
-    t.string "cns"
-    t.date "data_nascimento"
+    t.string "nome", null: false
+    t.string "cns", null: false
+    t.date "data_nascimento", null: false
     t.string "telefone"
     t.integer "unidade_id", null: false
     t.datetime "created_at", null: false
@@ -35,8 +35,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_194327) do
   end
 
   create_table "unidades", force: :cascade do |t|
-    t.string "nome"
-    t.string "cnes"
+    t.string "nome", null: false
+    t.string "cnes", null: false
     t.string "bairro"
     t.string "telefone"
     t.datetime "created_at", null: false

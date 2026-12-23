@@ -39,4 +39,15 @@ class UnidadeTest < ActiveSupport::TestCase
     assert_no_difference("Unidade.count") { assert_not unidade.destroy }
     assert unidade.errors.any?
   end
+
+  test "o banco recusa campos obrigatórios nulos" do
+    %i[ nome cnes ].each do |campo|
+      registro = @unidade.dup
+      registro[campo] = nil
+
+      assert_raises(ActiveRecord::NotNullViolation, "#{campo} deveria ser obrigatório") do
+        registro.save!(validate: false)
+      end
+    end
+  end
 end
